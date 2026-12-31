@@ -86,6 +86,16 @@ diagnose() {
   else printf UNKNOWN_ERROR
   fi
 }
+login_provider() {
+  [ -n "${PILOT_CODEX_HOME:-}" ] && [ -n "${OPENAI_API_KEY:-}" ] || return 1
+  # The CLI auth store lives only in a dedicated, disposable runner directory.
+  # Never include login output in the public report.
+  printf '%s\n' "$OPENAI_API_KEY" |
+    env -u OPENAI_API_KEY -u CODEX_API_KEY CODEX_HOME="$PILOT_CODEX_HOME" \
+      codex -c 'cli_auth_credentials_store="file"' login --with-api-key >/dev/null 2>&1 || return 1
+  env -u OPENAI_API_KEY -u CODEX_API_KEY CODEX_HOME="$PILOT_CODEX_HOME" \
+    codex -c 'cli_auth_credentials_store="file"' login status >/dev/null 2>&1
+}
 codex_config=(
   -c sandbox_workspace_write.network_access=true
   -c 'shell_environment_policy.exclude=["*API_KEY*","*TOKEN*","GH_*","GITHUB_*","ACTIONS_*"]'
@@ -95,6 +105,7 @@ case "${1:-}" in
   classify) [ "$#" -eq 3 ] || die 'classify <exit> <delivered>'; classify "$2" "$3"; exit 0 ;;
   provider-status) [ "$#" -eq 2 ] || die 'provider-status <http>'; provider_status "$2"; exit 0 ;;
   provider-preflight) validate; [ -n "${OPENAI_API_KEY:-}" ] || die 'missing provider credential'; provider_preflight; exit $? ;;
+  login-provider) login_provider; exit $? ;;
   diagnose) [ "$#" -eq 2 ] || die 'diagnose <log>'; diagnose "$2"; exit 0 ;;
   sandbox-check)
     # Exercise the exact configuration used by exec, with no inference.
@@ -105,8 +116,10 @@ case "${1:-}" in
     [ -n "${OPENAI_API_KEY:-}" ] && [ -n "${AGENTS_FW_MODEL:-}" ] || die 'missing agent configuration'
     # Keep workspace-write; outbound network is needed for the disposable PostgreSQL service.
     # These filters reduce ordinary child-env exposure, not malicious same-user access.
+    [ -n "${PILOT_CODEX_HOME:-}" ] || die 'missing isolated Codex home'
+    export CODEX_HOME="$PILOT_CODEX_HOME" CODEX_API_KEY="$OPENAI_API_KEY"
     exec codex -a never exec --strict-config --sandbox workspace-write \
-      "${codex_config[@]}" \
+      -c 'cli_auth_credentials_store="file"' "${codex_config[@]}" \
       --model "$AGENTS_FW_MODEL" -
     ;;
   run) ;;
@@ -128,6 +141,16 @@ if ! provider_preflight >"$out/provider.txt"; then
   exit 1
 fi
 cat "$out/provider.txt"
+export PILOT_CODEX_HOME
+PILOT_CODEX_HOME=$(mktemp -d "$RUNNER_TEMP/pilot-codex-home.XXXXXX")
+trap 'rm -rf -- "$PILOT_CODEX_HOME"' EXIT
+if ! login_provider; then
+  printf 'status=provider_login_failed\nfailure_category=AUTHENTICATION_ERROR\nsessions=0\ndelivered=0\n' >"$out/summary.txt"
+  cat "$out/summary.txt"
+  exit 1
+fi
+printf 'provider_cli_login=OK\n' >>"$out/provider.txt"
+printf 'provider_cli_login=OK\n'
 base=$(git rev-parse HEAD)
 before=$(awk -F'|' '$2 ~ /^[ \t]*[0-9]+[ \t]*$/ && $5 ~ /^[ \t]*done[ \t]*$/ {n++} END {print n+0}' specs/SPEC_MASTER.md)
 git switch -q -c pilot-trial

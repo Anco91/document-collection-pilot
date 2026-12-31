@@ -36,3 +36,9 @@ An unmatched or inaccessible log yields UNKNOWN_ERROR. These categories are diag
 hints, not trusted evidence or authorization for retry, publication or security changes.
 No provider response, raw agent log or prompt is exposed. The existing session and
 time budgets, read-only GitHub permissions and no-publication policy are unchanged.
+
+The CLI also logs in explicitly with the dedicated API key over stdin before launching
+the factory. Its file-backed authentication state is isolated under runner temp and
+removed on normal shell exit. The CLI's login status is checked without exposing output;
+the agent receives that isolated home and explicit provider environment. This is still
+not a privilege boundary against an untrusted process under the same runner user.
