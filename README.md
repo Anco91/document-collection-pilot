@@ -100,7 +100,10 @@ Ne jamais transmettre les identifiants ChatGPT au workflow public. Le runner
 local ne crée ni PR ni push. Les logs restent hors du dépôt ; le filtrage des
 variables et le sandbox ne sont pas une frontière de sécurité contre un processus
 malveillant du même utilisateur. Utiliser une machine/VM dédiée sans secrets
-de production, et des données fictives uniquement.
+de production, et des données fictives uniquement. Si le sandbox natif empêche
+les agents de joindre PostgreSQL en boucle locale, configurer
+`sandbox_workspace_write.network_access = true` dans le profil Codex de cette
+VM dédiée uniquement ; ne pas désactiver le sandbox.
 
 ## GitHub Actions — premier essai hébergé
 
