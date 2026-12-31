@@ -1,0 +1,108 @@
+name: Factory benchmark
+on:
+  pull_request:
+    paths:
+      - '.github/factory/**'
+      - '.github/workflows/factory-benchmark.yml'
+      - 'requirements.txt'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Preflight only (no LLM calls) or live trial
+        type: choice
+        options: [preflight, trial]
+        default: preflight
+      max_sessions:
+        description: Maximum agent sessions across the trial
+        type: choice
+        options: ['3', '6', '9', '12']
+        default: '3'
+      advisor_model:
+        description: Codex Advisor model (must be available to your API project)
+        type: string
+        default: gpt-6.2-astra
+      executor_model:
+        description: Codex Executor model
+        type: string
+        default: gpt-6.2-sol
+      reviewer_model:
+        description: Codex Reviewer model
+        type: string
+        default: gpt-6.2-astra
+
+permissions:
+  contents: read
+
+concurrency:
+  group: factory-benchmark-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: pilot
+          POSTGRES_USER: pilot
+          POSTGRES_PASSWORD: pilot-ci-only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U pilot -d pilot"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PILOT_DB_NAME: pilot
+      PILOT_DB_USER: pilot
+      PILOT_DB_PASSWORD: pilot-ci-only
+      PILOT_DB_HOST: 127.0.0.1
+      PILOT_SECRET_KEY: synthetic-ci-only-not-for-production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - name: Install pinned CLI and backend dependencies
+        run: |
+          npm install --global @openai/codex@0.180.0
+          python -m pip install -r requirements.txt
+          codex --version
+      - name: Verify runner contract, approved design and PostgreSQL
+        run: |
+          bash .github/factory/test-benchmark.sh
+          bash .agents-fw/scripts/design-gate.sh check
+          python backend/manage.py check
+          python -m pytest -q
+      - name: Verify native Codex sandbox with database access (no LLM)
+        run: |
+          codex -c 'sandbox_mode="workspace-write"' -c sandbox_workspace_write.network_access=true sandbox -- python -m pytest -q
+      - name: Run bounded factory trial
+        if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.mode == 'trial' }}
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          PILOT_MAX_SESSIONS: ${{ inputs.max_sessions }}
+          PILOT_ADVISOR_MODEL: ${{ inputs.advisor_model }}
+          PILOT_EXECUTOR_MODEL: ${{ inputs.executor_model }}
+          PILOT_REVIEWER_MODEL: ${{ inputs.reviewer_model }}
+          PILOT_PRIVATE: ${{ github.event.repository.private }}
+        run: bash .github/factory/benchmark.sh run
+      - name: Retain sanitized result
+        if: ${{ always() && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.mode == 'trial' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: factory-benchmark-${{ github.run_id }}
+          path: ${{ runner.temp }}/pilot-results/
+          if-no-files-found: warn
+          retention-days: 7

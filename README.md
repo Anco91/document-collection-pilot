@@ -55,3 +55,25 @@ Le verdict final est fourni par [l'évaluateur indépendant](https://github.com/
 Le dépôt étant public, ces tests ne sont pas secrets ; leur version et leur contrôle
 sont indépendants de l'Executor. Ne pas exécuter de code candidat avec des secrets
 ou sur l'hôte de production.
+
+## GitHub Actions — premier essai hébergé
+
+Workflow [Factory benchmark](https://github.com/Anco91/document-collection-pilot/actions/workflows/factory-benchmark.yml).
+Le mode `preflight` ne sollicite aucun LLM : il vérifie les dépendances, PostgreSQL,
+le sceau et le bac à sable Codex. Le mode `trial` ne s'exécute que manuellement
+sur `main`.
+
+Ajouter une clé API OpenAI dédiée au projet dans Settings → Secrets and variables →
+Actions, nom `OPENAI_API_KEY` (ne jamais la communiquer dans le chat ni la commiter).
+Cette clé sera facturée par le fournisseur ; un abonnement ChatGPT ne suffit pas
+pour authentifier ce runner. Privilégier une clé restreinte et un budget fournisseur.
+Le workflow ne reçoit aucun jeton GitHub en écriture. Les modèles sont configurables
+par rôle ; leur disponibilité dépend du projet API. Le premier essai limite les
+sessions à 3, la durée de job à 30 minutes et n'autorise aucun push.
+
+Le runner utilise l'isolation native workspace-write, avec réseau pour PostgreSQL,
+et filtre les credentials des commandes enfant. Ce n'est pas une garantie contre
+un processus malveillant du même utilisateur, ni une limite monétaire stricte.
+Rapport de synthèse et versions seulement sur un dépôt public ; bundle d'un
+candidat intégré uniquement sur dépôt privé. Pas de logs bruts ni de holdouts
+dans les artifacts. La publication éventuelle sera une opération séparée.
