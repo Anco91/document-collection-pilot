@@ -58,7 +58,7 @@ ou sur l'hôte de production.
 
 ## GitHub Actions — premier essai hébergé
 
-Workflow [Factory benchmark](../../actions/workflows/factory-benchmark.yml).
+Workflow [Factory benchmark](https://github.com/Anco91/document-collection-pilot/actions/workflows/factory-benchmark.yml).
 Le mode `preflight` ne sollicite aucun LLM : il vérifie les dépendances, PostgreSQL,
 le sceau et le bac à sable Codex. Le mode `trial` ne s'exécute que manuellement
 sur `main`.

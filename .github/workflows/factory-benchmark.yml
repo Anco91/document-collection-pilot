@@ -87,7 +87,7 @@ jobs:
           python -m pytest -q
       - name: Verify native Codex sandbox with database access (no LLM)
         run: |
-          codex -c sandbox_workspace_write.network_access=true sandbox linux -- python -m pytest -q
+          codex -c 'sandbox_mode="workspace-write"' -c sandbox_workspace_write.network_access=true sandbox -- python -m pytest -q
       - name: Run bounded factory trial
         if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.mode == 'trial' }}
         env:

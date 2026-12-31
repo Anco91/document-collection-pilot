@@ -13,3 +13,6 @@ if PILOT_REVIEWER_MODEL='' bash "$runner" validate; then exit 1; fi
 [ "$(bash "$runner" classify 4 0)" = budget_without_delivery ]
 [ "$(bash "$runner" classify 5 1)" = failed ]
 [ "$(bash "$runner" classify 0 0)" = no_delivery ]
+if GITHUB_EVENT_NAME=pull_request GITHUB_REF=refs/heads/main bash "$runner" run; then exit 1; fi
+if GITHUB_EVENT_NAME=workflow_dispatch GITHUB_REF=refs/heads/other bash "$runner" run; then exit 1; fi
+if GITHUB_EVENT_NAME=workflow_dispatch GITHUB_REF=refs/heads/main OPENAI_API_KEY='' bash "$runner" run; then exit 1; fi
