@@ -27,8 +27,8 @@ Before any agent starts, a live trial queries the OpenAI model metadata endpoint
 each configured role. No inference is performed; a denied or unavailable model stops
 the trial with zero sessions. The API key must allow model metadata reads; access to
 metadata does not establish inference permissions, capacity, or billing availability.
-PR checks remain credential-free. The same strict Codex configuration is exercised
-in the native sandbox during CI.
+PR checks remain credential-free. The same Codex configuration overrides are exercised
+in the native sandbox during CI; strict config validation is enabled for exec only.
 
 On an immediate agent/host failure, the runner retains only an allow-listed role,
 numeric exit code and finite error category derived heuristically from the local log.
