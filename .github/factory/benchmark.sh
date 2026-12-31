@@ -87,7 +87,6 @@ diagnose() {
   fi
 }
 codex_config=(
-  --strict-config
   -c sandbox_workspace_write.network_access=true
   -c 'shell_environment_policy.exclude=["*API_KEY*","*TOKEN*","GH_*","GITHUB_*","ACTIONS_*"]'
 )
@@ -106,7 +105,7 @@ case "${1:-}" in
     [ -n "${OPENAI_API_KEY:-}" ] && [ -n "${AGENTS_FW_MODEL:-}" ] || die 'missing agent configuration'
     # Keep workspace-write; outbound network is needed for the disposable PostgreSQL service.
     # These filters reduce ordinary child-env exposure, not malicious same-user access.
-    exec codex -a never exec --sandbox workspace-write \
+    exec codex -a never exec --strict-config --sandbox workspace-write \
       "${codex_config[@]}" \
       --model "$AGENTS_FW_MODEL" -
     ;;
