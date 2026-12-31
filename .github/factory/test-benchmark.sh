@@ -71,3 +71,29 @@ mkdir "$tmp/cli-home"
 [ -z "$(PATH="$tmp:$PATH" OPENAI_API_KEY=fake-test-key PILOT_CODEX_HOME="$tmp/cli-home" bash "$runner" login-provider)" ]
 [ -f "$tmp/cli-home/logged-in" ]
 if PATH="$tmp:$PATH" OPENAI_API_KEY=wrong-key PILOT_CODEX_HOME="$tmp/cli-home" bash "$runner" login-provider; then exit 1; fi
+
+# Local subscription preflight must refuse CI and API identities, and strip API keys.
+(
+  local_runner=$here/local-subscription.sh
+  if CI=true bash "$local_runner" preflight; then exit 1; fi
+  unset CI GITHUB_ACTIONS
+  mkdir "$tmp/subscription-bin"
+  cat >"$tmp/subscription-bin/codex" <<'STUB'
+#!/usr/bin/env bash
+set -eu
+[ -z "${OPENAI_API_KEY:-}${CODEX_API_KEY:-}${CODEX_ACCESS_TOKEN:-}" ]
+[ "$*" = 'login status' ]
+printf '%s\n' "${STUB_STATUS:-Logged in using ChatGPT}" >&2
+STUB
+  cat >"$tmp/subscription-bin/python" <<'STUB'
+#!/usr/bin/env bash
+set -eu
+[ -z "${OPENAI_API_KEY:-}${CODEX_API_KEY:-}${CODEX_ACCESS_TOKEN:-}" ]
+case "$*" in 'backend/manage.py check'|'-m pytest -q') ;; *) exit 2 ;; esac
+STUB
+  chmod +x "$tmp/subscription-bin/"*
+  export PATH="$tmp/subscription-bin:$PATH" OPENAI_API_KEY=fake-test-key CODEX_API_KEY=fake-test-key CODEX_ACCESS_TOKEN=fake-test-token
+  if STUB_STATUS='API key configured - ***' bash "$local_runner" preflight; then exit 1; fi
+  if PILOT_MAX_SESSIONS=13 bash "$local_runner" preflight; then exit 1; fi
+  bash "$local_runner" preflight
+)
