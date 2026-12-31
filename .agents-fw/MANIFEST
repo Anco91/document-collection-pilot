@@ -1,5 +1,5 @@
 version 1.1.0
-8af88edb7d261d8386103995210c4e22e7caa19bdd8d9d25f17f7432124adbbf  .agents-fw/core.md
+4052fee596f5f430342210a3f70440f27842a6be7dfe611f3d4e112a8df0665a  .agents-fw/core.md
 1ab6fb0288fd573a53aa8f4ebd91e1f7ec568b9d9e26d876d045f53c4e8383cd  .agents-fw/examples/bad-sub-spec.md
 02fed54b15baaa929f7eeb8e0bcc703843217f3f998987ae0b0b490fe53c9b98  .agents-fw/examples/good-sub-spec.md
 ef768af4593e42ee982a8c1be1e5fd4786930162e3dd56b91cf70c135a1f1cbc  .agents-fw/procedures/execute.md
@@ -7,14 +7,14 @@ b788d7270cf22c4ad54443f2816ff24ed2d29fd614237af7a120231d517b7827  .agents-fw/pro
 748cd99fa2c676a6fd23775c40dc08916030ae934f89afb901d662dc4da43a52  .agents-fw/procedures/handoff.md
 d14f103d2909efcb77ea9dd3307494ffcbd466dd3edd512bfe15e50c71ed0b47  .agents-fw/procedures/kickoff.md
 ac4edb3b00ffa38380b48b39de23d4cdb2abe861e9cda008b12d2e61215f4ba6  .agents-fw/procedures/openspec-flow.md
-df694548b0e5b0116152b802cee4b4fde9b0060a735d1a62390e931a8ff399fb  .agents-fw/procedures/pm-loop.md
+67abff73db2949ccc66c401f37ba766dd3e05361d890182f2bc44ff07931691a  .agents-fw/procedures/pm-loop.md
 c6addeed374083990b943a1c35514fca54489879b95dde4f8e19c9fad8b42e1a  .agents-fw/procedures/review.md
 f52ed303ed349651d6544281d0909b46cec70a3a5dc0cb01a96c40e20e9610d9  .agents-fw/procedures/write-master-spec.md
 271840a3e81867031de08573d57162b12573c361db805765f3e129650fd54e31  .agents-fw/procedures/write-sub-spec.md
 f8ed7ec8df5f6582a2402848758ab29713f33bc0bcba95fe46aae94d8c5469be  .agents-fw/procedures/write-tests.md
-2053753ed3decabdb0cd0b40e79b6eb8e22a492a29774401cfc1312a132aa051  .agents-fw/rules/autonomy.md
+f2a2c58177e91c9b47c121c9df8ba1f3e6ed3c2731a3c50f968cc810ac426e2f  .agents-fw/rules/autonomy.md
 1f36ec11fdb35d0884fc75ff67546dfc12ec51298d1e9caf400e67a4350ee6aa  .agents-fw/rules/context.md
-e3452ae05d33f8fd3da6f34ea59dbf167f11872a8364d09740f61fa28415bdee  .agents-fw/rules/git.md
+41feeb48ed6e20f7c5662f3113b8343ec9d59f075ae8bf5ba81aad428547f193  .agents-fw/rules/git.md
 db42a43b10d4cd96a91e468cb9b0d29949aa5ebdad7b823da86de7007fbf29b9  .agents-fw/rules/roles.md
 33229b4b7816bfe4c7fbcb1bcc1893efe16d150e9ad7e1511a2c3aef194cab70  .agents-fw/rules/session.md
 0261d8350036d9c9eb4a01fbc69b017cc8e49075460733e03c011a7e516c5b70  .agents-fw/rules/testing.md
@@ -27,7 +27,7 @@ db42a43b10d4cd96a91e468cb9b0d29949aa5ebdad7b823da86de7007fbf29b9  .agents-fw/rul
 5ad628d7f2d7f41bcededd73269e600fe0b8c7d48de5699fd3c38ac086f44c77  .agents-fw/scripts/design-gate.sh
 c7dade4322de394b83d09b23336665f680b3583f99d8e48a6072b164312321e1  .agents-fw/scripts/factory-budget.sh
 e5e42d45b454974f66bc38cbfb5239bcb020d36b79f98063493b7db1470218b0  .agents-fw/scripts/factory-supervisor.sh
-70ee35ff741de18a96ede320e846fd4a6df503e9bfd2c7c50411c7ca7c6f82a7  .agents-fw/scripts/factory.sh
+7d8efdfa1acfa5635747a39fe3bc9673ba86b651846e77bb3e8b24b1a7d7678f  .agents-fw/scripts/factory.sh
 376044cdbbe9a4fd1d4e4910a520226abecb176b214fa5c3be4aaa753a864e58  .agents-fw/scripts/frame-guard.sh
 9950e96e6362a9eb827f04987bdbcf966c8a0c2964d440415a0f1dabaef54f1c  .agents-fw/scripts/gate.sh
 a89919307400eb681383e597b80bb30cd9b64ce00ed870a1c81d858476f9cc32  .agents-fw/scripts/holdout.sh
