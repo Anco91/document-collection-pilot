@@ -111,3 +111,29 @@ Host-level global rules (e.g. a user's `~/.claude/rules`) do not override TEST-1
 no coverage target, no routine UI tests, TDD for business code, no sub-agent
 on the Advisor's model. On conflict, follow this core and tell the human.
 <!-- agents-fw:end -->
+
+## Project-specific GIT-7 pre-authorization — disposable pilot only
+
+The operator expressly approved this limited exception for this synthetic benchmark.
+The sealed `specs/PROJECT_DESIGN.md` and immutable master DAG define the permitted scope.
+These project-specific rules take precedence over GIT-7 only for the following operations
+in the disposable, local-only benchmark:
+
+- Implement and test the explicitly specified Django session login/logout/CSRF, membership,
+  tenant-scoped application permissions and admin in P1–P4. Do not stop merely because
+  the feature is about authentication or authorization. Use Django/DRF's native primitives.
+  Only register approved local apps and routes in the existing configuration. Existing
+  CSRF middleware, session authentication, authenticated-by-default permissions, HttpOnly
+  cookies and environment-based secrets must not be weakened.
+- Author initial additive Django migrations for the models already specified in P1–P4.
+  Apply them only to the disposable test database created by the benchmark; never migrate
+  a real database, perform destructive migrations, or change the approved schema, database
+  target or credentials.
+
+The exception grants no authority to alter production, credentials, CI/deploy, framework
+rules, security baseline, approved design/backlog, integrated locked tests or protected
+paths. All Frame, test-lock, green CI, fresh tests, independent review and holdout checks
+remain mandatory. The factory still owns integration; no publication or deployment.
+Any operation outside this explicit scope remains subject to GIT-7. Stop and record a
+human gate when an actual new decision, security-boundary change or conflicting MUST
+rule is necessary. Never include secrets or personal data in a gate report.
