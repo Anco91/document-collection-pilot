@@ -48,3 +48,26 @@ printf 'error: unexpected argument fake-test-key\n' >"$tmp/log"
 if [ "${GITHUB_ACTIONS:-}" = true ]; then
   bash "$runner" sandbox-check
 fi
+
+# Authentication uses stdin and the isolated file-backed CLI state, not argv.
+cat >"$tmp/codex" <<'STUB'
+#!/usr/bin/env bash
+set -eu
+[ -z "${OPENAI_API_KEY:-}${CODEX_API_KEY:-}" ]
+[ -n "${CODEX_HOME:-}" ]
+[ "$1" = -c ] && [ "$2" = 'cli_auth_credentials_store="file"' ] && [ "$3" = login ]
+case "$4" in
+  --with-api-key)
+    read -r key
+    [ "$key" = fake-test-key ]
+    touch "$CODEX_HOME/logged-in"
+    printf 'NEVER_PRINT_THIS\n' ;;
+  status) [ -f "$CODEX_HOME/logged-in" ] ;;
+  *) exit 1 ;;
+esac
+STUB
+chmod +x "$tmp/codex"
+mkdir "$tmp/cli-home"
+[ -z "$(PATH="$tmp:$PATH" OPENAI_API_KEY=fake-test-key PILOT_CODEX_HOME="$tmp/cli-home" bash "$runner" login-provider)" ]
+[ -f "$tmp/cli-home/logged-in" ]
+if PATH="$tmp:$PATH" OPENAI_API_KEY=wrong-key PILOT_CODEX_HOME="$tmp/cli-home" bash "$runner" login-provider; then exit 1; fi
