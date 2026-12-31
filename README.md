@@ -56,6 +56,55 @@ Le dépôt étant public, ces tests ne sont pas secrets ; leur version et leur c
 sont indépendants de l'Executor. Ne pas exécuter de code candidat avec des secrets
 ou sur l'hôte de production.
 
+## Benchmark local avec l'abonnement ChatGPT
+
+Sur une machine de développement de confiance (Linux ou macOS), préparer Python,
+pnpm, Codex CLI et PostgreSQL comme ci-dessus. Exemple de base jetable Docker :
+
+```bash
+docker run --rm -d --name pilot-subscription-db \
+  -e POSTGRES_DB=pilot -e POSTGRES_USER=pilot -e POSTGRES_PASSWORD=pilot-ci-only \
+  -p 127.0.0.1:55432:5432 postgres:16
+export PILOT_DB_NAME=pilot PILOT_DB_USER=pilot PILOT_DB_PASSWORD=pilot-ci-only
+export PILOT_DB_HOST=127.0.0.1 PILOT_DB_PORT=55432
+export PILOT_SECRET_KEY=synthetic-local-only
+python3.12 -m venv ../pilot-subscription-venv
+source ../pilot-subscription-venv/bin/activate
+python -m pip install -r requirements.txt
+codex login
+codex login status
+```
+
+Connecter le CLI à l'abonnement ChatGPT, pas à une clé API. La première commande
+ci-dessous ne sollicite pas le modèle ; la seconde démarre au maximum trois sessions
+sur une branche de test locale, sans publication GitHub.
+
+```bash
+bash .github/factory/local-subscription.sh preflight
+git switch -c trial/subscription
+bash .github/factory/local-subscription.sh run
+```
+
+Les modèles par défaut correspondent au benchmark hébergé ; les variables
+`PILOT_ADVISOR_MODEL`, `PILOT_EXECUTOR_MODEL`, `PILOT_REVIEWER_MODEL` permettent
+de choisir les identifiants disponibles sur le compte. Si un modèle n'est pas
+accessible, le run échoue sans bascule vers une API. Le journal externe de la
+factory conserve les sessions. Le code 7 signifie une suspension fournisseur ;
+reprendre sur la même branche et avec le même répertoire de travail après
+renouvellement confirmé. Le plafond persistant de trois sessions reste en vigueur,
+même après reprise ; `PILOT_MAX_SESSIONS=6` (ou 9/12) l'augmente explicitement.
+La limite de durée agent est contrôlée avant les nouvelles sessions, pas par
+interruption d'un appel en cours.
+
+Ne jamais transmettre les identifiants ChatGPT au workflow public. Le runner
+local ne crée ni PR ni push. Les logs restent hors du dépôt ; le filtrage des
+variables et le sandbox ne sont pas une frontière de sécurité contre un processus
+malveillant du même utilisateur. Utiliser une machine/VM dédiée sans secrets
+de production, et des données fictives uniquement. Si le sandbox natif empêche
+les agents de joindre PostgreSQL en boucle locale, configurer
+`sandbox_workspace_write.network_access = true` dans le profil Codex de cette
+VM dédiée uniquement ; ne pas désactiver le sandbox.
+
 ## GitHub Actions — premier essai hébergé
 
 Workflow [Factory benchmark](https://github.com/Anco91/document-collection-pilot/actions/workflows/factory-benchmark.yml).
