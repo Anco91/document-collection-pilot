@@ -20,3 +20,19 @@ A disposable GitHub runner tests the approved pilot without publishing candidate
   other nonzero exits fail. No fake delivery and no automatic push or merge.
 - H6: test inputs and exit classification without contacting a model; verify actual
   runtime in the PR CI. A real trial needs a user-provisioned API key.
+
+## Provider diagnostics (H7)
+
+Before any agent starts, a live trial queries the OpenAI model metadata endpoint for
+each configured role. No inference is performed; a denied or unavailable model stops
+the trial with zero sessions. The API key must allow model metadata reads; access to
+metadata does not establish inference permissions, capacity, or billing availability.
+PR checks remain credential-free. The same Codex configuration overrides are exercised
+in the native sandbox during CI; strict config validation is enabled for exec only.
+
+On an immediate agent/host failure, the runner retains only an allow-listed role,
+numeric exit code and finite error category derived heuristically from the local log.
+An unmatched or inaccessible log yields UNKNOWN_ERROR. These categories are diagnostic
+hints, not trusted evidence or authorization for retry, publication or security changes.
+No provider response, raw agent log or prompt is exposed. The existing session and
+time budgets, read-only GitHub permissions and no-publication policy are unchanged.
