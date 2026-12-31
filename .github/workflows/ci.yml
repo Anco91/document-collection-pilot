@@ -1,0 +1,67 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: pilot
+          POSTGRES_USER: pilot
+          POSTGRES_PASSWORD: pilot-ci-only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U pilot -d pilot"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PILOT_DB_NAME: pilot
+      PILOT_DB_USER: pilot
+      PILOT_DB_PASSWORD: pilot-ci-only
+      PILOT_DB_HOST: 127.0.0.1
+      PILOT_SECRET_KEY: synthetic-ci-only-not-for-production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - name: Check approved design when present
+        run: if [ -f specs/DESIGN_APPROVAL ]; then bash .agents-fw/scripts/design-gate.sh check; fi
+      - run: python backend/manage.py check
+      - run: python -m pytest
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        if: ${{ hashFiles('frontend/pnpm-lock.yaml') != '' }}
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        if: ${{ hashFiles('frontend/pnpm-lock.yaml') != '' }}
+        with:
+          node-version: '22'
+      - name: Typecheck and build when frontend exists
+        if: ${{ hashFiles('frontend/pnpm-lock.yaml') != '' }}
+        run: |
+          pnpm --dir frontend install --frozen-lockfile
+          pnpm --dir frontend exec tsc --noEmit -p tsconfig.app.json
+          pnpm --dir frontend exec vite build
