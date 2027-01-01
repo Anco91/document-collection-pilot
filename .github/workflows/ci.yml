@@ -46,6 +46,18 @@ jobs:
         run: if [ -f specs/DESIGN_APPROVAL ]; then bash .agents-fw/scripts/design-gate.sh check; fi
       - run: python backend/manage.py check
       - run: python -m pytest
+      - name: Run published acceptance holdouts
+        shell: bash
+        run: |
+          shopt -s nullglob
+          holdouts=(specs/*/holdout)
+          if [ "${#holdouts[@]}" -eq 0 ]; then
+            echo "No published holdouts yet."
+          else
+            for holdout in "${holdouts[@]}"; do
+              python -m pytest -c pytest.ini "$holdout"
+            done
+          fi
   frontend:
     runs-on: ubuntu-latest
     timeout-minutes: 10
