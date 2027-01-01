@@ -1,7 +1,7 @@
 ---
 id: 02-dossiers
-status: ready
-phase: tests-locked
+status: in-progress
+phase: executing
 branch: feat/02-dossiers
 tier: medium
 locked_at: edbdd25760a012ac91739ffb8a9dace2ae65b24a
