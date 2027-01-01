@@ -11,7 +11,7 @@ A disposable B2B SaaS proving a software factory can deliver a real CRUD workflo
 ## Sub-specs
 | # | Sub-spec | Outcome | Status | Last handoff | Depends on |
 |---|---|---|---|---|---|
-| 01 | specs/01-accounts.md | Session authentication, memberships, owner/member roles and admin | ready | `docs/handoffs/20270101-1254-01-accounts.md` | — |
+| 01 | specs/01-accounts.md | Session authentication, memberships, owner/member roles and admin | in-progress | `docs/handoffs/20270101-1254-01-accounts.md` | — |
 | 02 | specs/02-dossiers.md | Tenant-scoped dossier CRUD, filters and pagination | draft | — | 01 |
 | 03 | specs/03-requests.md | Pending request CRUD, status rules and derived counters | draft | — | 02 |
 | 04 | specs/04-submissions.md | Atomic versioned submission and decisions | draft | — | 03 |
