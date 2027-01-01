@@ -1,7 +1,7 @@
 ---
 id: 03-requests
-status: review
-phase: review
+status: done
+phase: done
 branch: feat/03-requests
 tier: medium
 locked_at: ac9b88eac75eb1272f271fdad1b86492101805e0
@@ -134,3 +134,5 @@ Proof of failure: `phase.sh run-tests specs/03-requests.md -- python -m pytest -
 - `docs/handoffs/20270101-2142-03-requests.md` — Advisor: publication complete, Executor ready (draft PR #15).
 
 - `docs/handoffs/20270101-2148-03-requests.md` — Executor: candidate ready for independent Reviewer (draft PR #15).
+
+- `docs/handoffs/20270101-2153-03-requests.md` — Reviewer: local approval; publication pending.
