@@ -1,7 +1,7 @@
 ---
 id: 01-accounts
-status: in-progress
-phase: executing
+status: review
+phase: review
 branch: feat/01-accounts
 tier: medium
 locked_at: 8230ef77f7831fbdc9202ea3c4f2d206f424024d
@@ -138,3 +138,5 @@ Independent local replay: `phase.sh run-tests specs/01-accounts.md -- python -m 
 ## Handoffs
 
 - `docs/handoffs/20270101-1254-01-accounts.md` — Advisor: ready for Executor.
+
+- `docs/handoffs/20270101-1316-01-accounts.md` — Executor: candidate green; independent review and full gate blocker outstanding.

@@ -9,3 +9,5 @@
 {"seq":9,"ts":"2027-01-01T12:14:59Z","prev":"2884749d79a110116fd730be4aa53997c8d670bc77f76c25e5e2e746b5ff6699","ev":{"agents_fw":"tests","exit":0,"head":"f5d2b4bd4c8122891501a80e4881e097ad71abff","clean":false}}
 {"seq":10,"ts":"2027-01-01T12:15:07Z","prev":"546f9de9a01538bc327db79dbc1d464db85b6dbda7859e711f72319e0c782cef","ev":{"agents_fw":"tests","exit":0,"head":"f5d2b4bd4c8122891501a80e4881e097ad71abff","clean":false}}
 {"seq":11,"ts":"2027-01-01T12:15:15Z","prev":"568c0e121dd854f0546926a7d1477e500b92d2dc3fb534e97fdb19e846424fe9","ev":{"agents_fw":"tests","exit":0,"head":"f5d2b4bd4c8122891501a80e4881e097ad71abff","clean":false}}
+{"seq":12,"ts":"2027-01-01T12:16:32Z","prev":"a6d2ced6c1cd025589e1ca8187fd1d5a199ab966763b2a75e16aec96c5b79206","ev":{"agents_fw":"tests","exit":0,"head":"1a57736a0b9df4ad27178f0cf3068b8d55ccf746","clean":true}}
+{"seq":13,"ts":"2027-01-01T12:16:33Z","prev":"4f9db2dae13918f9355ef89c29d261232c92e3f4fca9c9876432a8fcd6d2c882","ev":{"agents_fw":"phase","from":"executing","to":"review","head":"1a57736a0b9df4ad27178f0cf3068b8d55ccf746"}}
