@@ -4,8 +4,10 @@ status: draft
 phase: framed
 branch: feat/03-requests
 tier: medium
-locked_at:
-locked_tests: []
+locked_at: ac9b88eac75eb1272f271fdad1b86492101805e0
+locked_tests:
+  - backend/tests/test_requests.py
+holdout_sha: d9194e13aff486de9da4dc62f8103939478636dad8706e11ee5a5695d76b7875
 ---
 
 # 03 — Requests: pending CRUD, status rules and derived counters
