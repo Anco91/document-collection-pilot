@@ -1,7 +1,7 @@
 ---
 id: 03-requests
-status: ready
-phase: tests-locked
+status: in-progress
+phase: executing
 branch: feat/03-requests
 tier: medium
 locked_at: ac9b88eac75eb1272f271fdad1b86492101805e0
