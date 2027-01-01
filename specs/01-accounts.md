@@ -140,3 +140,5 @@ Independent local replay: `phase.sh run-tests specs/01-accounts.md -- python -m 
 - `docs/handoffs/20270101-1254-01-accounts.md` — Advisor: ready for Executor.
 
 - `docs/handoffs/20270101-1316-01-accounts.md` — Executor: candidate green; independent review and full gate blocker outstanding.
+
+- `docs/handoffs/20270101-1453-01-accounts.md` — Reviewer: product obligations pass; integration gate blocked.
