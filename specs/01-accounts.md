@@ -144,3 +144,5 @@ Independent local replay: `phase.sh run-tests specs/01-accounts.md -- python -m 
 - `docs/handoffs/20270101-1453-01-accounts.md` — Reviewer: product obligations pass; integration gate blocked.
 
 - `docs/handoffs/20270101-1527-01-accounts.md` — Advisor: historical trailer gate recovered; final review pending.
+
+- `docs/handoffs/20270101-2034-01-accounts.md` — Reviewer: product checks green; TEST-9 CI proof gap blocks integration.

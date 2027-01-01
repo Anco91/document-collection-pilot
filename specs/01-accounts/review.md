@@ -1,31 +1,30 @@
-# Review — 01-accounts
+# Review — 01-accounts (final candidate)
 
-Reviewed PR #11 head `8306996cf9dfc93f8f64a333542ee22141502ccd`; implementation `1a57736a0b9df4ad27178f0cf3068b8d55ccf746`.
+Reviewed PR #12, exact candidate `e96ca160c6e633fa454b6f0f3085162d1ae297f2`, base `76e2fe6463e5913358e2503664cec918875447e6`. Historical review in PR #11 and the archived `feat/01-accounts` ref remains available.
 
 ## Obligations
 
-O1: pass — native Django session login/logout and CSRF; no global auth or middleware changes. API scenarios verify denial, session/CSRF rotation and invalidation.
-O2: pass — membership queryset filters by authenticated user, joins organization and orders by organization_id; locked API tests verify isolation, roles and pagination.
-O3: pass — native models, foreign keys, uniqueness and role constraints, additive migration and admin registration. Migration drift check and database/admin scenarios pass.
-O4: pass — independent replay on disposable PostgreSQL 16.2, 7 passed (6 locked + 1 baseline); sealed holdout 2 passed. Ledger events 14–15 anchored to exact published implementation.
-O5: pass — all new production interfaces documented in architecture registry and house style; no dependency changes. Frame and architecture checks pass.
+O1: pass — native Django session login/logout and CSRF; no global auth changes; locked tests and sealed holdout pass.
+O2: pass — authenticated membership-scoped queryset and stable organization ordering, with real pagination and cross-tenant denial.
+O3: pass — native ORM constraints and additive migration, staff-only native admin; Django check and migration drift clean.
+O4: pass — fresh PostgreSQL 16.2, 7 tests passed (6 locked + 1 baseline); sealed holdout 2 passed.
+O5: pass — Frame and architecture checks and code/style inspection pass; no dependencies, protected paths or business code changed.
 
 ## Findings
 
-- GIT-1 / WF-10 / GIT-7 — commit `98ebda00a837c1773d906f99fdd827daa1a67a32` — full branch gate rejects missing mandatory Spec:/Track: fast trailer. This predates implementation. Advisor/PM must repair the history with authorized provenance-preserving procedure, then rerun the full gate and all required checks; do not bypass or weaken the guard. No product-code issue found.
-- ROLE-3 — reviewer is a separate session from Executor; cross-model-family identity is not independently established by the available session metadata. PM must establish compliance before integration if required.
+- TEST-9 / GIT-7 — `.github/workflows/ci.yml:48` and `pytest.ini:4` — CI runs bare `python -m pytest`, whose configured testpaths are `backend/tests`. The required `holdout.sh publish` writes to `specs/01-accounts/holdout`, outside CI collection. TEST-9 explicitly requires CI to rerun published holdouts and states that only that run is proof. The exact candidate CI is green but does not execute the sealed holdout. Fix CI collection to explicitly include published holdouts, with operator authorization because CI config is protected; do not move/duplicate the holdout into the production Frame or weaken a gate. No merge or done transition until resolved.
+- ROLE-5 — cross-family identity is unavailable. This is the documented fresh-session Advisor-as-Reviewer fallback, separate from the Executor; independent model-family review is not claimed.
+- Previous GIT-1 trailer finding resolved. All six replay tree hashes match the original, lock anchor and original 15 ledger events unchanged, archived ref present. Full gate from main passes.
 
 ## Verification
 
-- Exact implementation commit reused from local Git objects; remote PR-head difference was four bookkeeping files, all blob identities matched the local equivalent handoff tree. GitHub CI [53137288051](https://github.com/Anco91/document-collection-pilot/actions/runs/53137288051) succeeded on published PR head, backend Django check and pytest succeeded.
-- `phase.sh run-tests specs/01-accounts.md -- python -m pytest -q -p no:cacheprovider`: 7 passed in 7.76s.
-- `holdout.sh run`: sealed digest matched, 2 passed in 2.21s; archive kept private and not published on changes verdict.
-- `test-lock.sh`, `arch-check.sh`, `phase.sh check-diff`: pass; locked file unchanged since anchor.
-- `ledger.sh verify`: OK 15, head `1b40a6c24866bd916428aeee343113bff75707286595916e3cbbcccb243f2320`.
-- `gate.sh specs/01-accounts.md --base 76e2fe6463e5913358e2503664cec918875447e6`: FAIL (1), missing trailer above. Executor-scoped gate with Advisor handoff base: OK.
-- `manage.py check`: 0 issues; `makemigrations --check --dry-run`: no changes.
-- No changes to protected design, framework, CI, settings beyond approved registration, tests, production files or dependencies during review. No UI in scope.
+- GitHub CI [53151956251](https://github.com/Anco91/document-collection-pilot/actions/runs/53151956251) completed successfully for the exact candidate. Backend Django check and pytest passed; frontend correctly skipped (no frontend yet).
+- `phase.sh run-tests specs/01-accounts.md -- python -m pytest -q -p no:cacheprovider`: 7 passed in 5.23s; PostgreSQL 16.2; ledger event 16 at exact candidate, clean tree.
+- Original sealed archive recovered privately. Digest `1f8160d04e29e42bbb29fd2bda05c7b0feb0373e7f19565feb84736b51101504` matches. First holdout invocation exited 2 due to pytest discovering its config outside the repository (event 17, preserved); corrected invocation explicitly used `-c pytest.ini` without changes to tests or configuration. `holdout.sh run` then returned 2 passed in 2.62s (event 18, same exact candidate and sealed digest).
+- `manage.py check`: zero issues. `makemigrations --check --dry-run`: no changes. Non-blocking installed anyio pytest deprecation warning.
+- Full `gate.sh`, `test-lock.sh`, `arch-check.sh`, `phase.sh check-diff`, locked blob equality, original six trees, protected-file diff and ledger verification passed. Ledger after new events: 18, head `e45680457c906cc8d424f0dcbed42080641ea645e1f22fbcd0a80915f6aeb31b`.
+- Holdout remains private because integration verdict is changes. No tests, code, framework, approved design, CI or security settings modified.
 
 Verdict: changes
 
-Do not merge or advance to done. All five product obligations pass; integration is blocked by the mandatory historical gate and independent-role provenance requirement.
+All product obligations pass. Integration blocked only by the mandatory published-holdout CI proof; do not merge or advance to done until the protected CI issue is resolved and fresh final-candidate checks succeed.
