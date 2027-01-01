@@ -1,7 +1,7 @@
 ---
 id: 02-dossiers
-status: review
-phase: review
+status: done
+phase: done
 branch: feat/02-dossiers
 tier: medium
 locked_at: edbdd25760a012ac91739ffb8a9dace2ae65b24a
@@ -141,3 +141,5 @@ Clean remote replay at `66a11a1927ccfe9511297eef08d7e5b6b6ed6ae8`: identical com
 - `docs/handoffs/20270101-2104-02-dossiers.md` — Advisor: ready for Executor.
 
 - `docs/handoffs/20270101-2109-02-dossiers.md` — Executor: candidate ready for independent review.
+
+- `docs/handoffs/20270101-2124-02-dossiers.md` — Reviewer: approved locally; publication and final CI pending.
