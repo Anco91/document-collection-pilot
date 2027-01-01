@@ -8,3 +8,5 @@
 {"seq":8,"ts":"2027-01-01T20:47:38Z","prev":"dafc461340ad5a771f79a87dc254e7fead3af29e3cb6bdcb40be2f435dffa904","ev":{"agents_fw":"tests","exit":0,"head":"f04c1e3e0b81b125fcd6667e9c4a10af3c54d8fd","clean":false}}
 {"seq":9,"ts":"2027-01-01T20:48:05Z","prev":"0b8562385d8837c7426bb27b06b48174d2cda6a9dc89c2a72b31301fd8081b02","ev":{"agents_fw":"tests","exit":0,"head":"54f33c4e56d16b84223d69da5f8778045b630660","clean":true}}
 {"seq":10,"ts":"2027-01-01T20:48:05Z","prev":"2f0bcd5cb65da82f74b5ea2f03bc1cb3c1201f3aa0c750ecfb9a6d2a603cd032","ev":{"agents_fw":"phase","from":"executing","to":"review","head":"54f33c4e56d16b84223d69da5f8778045b630660"}}
+{"seq":11,"ts":"2027-01-01T20:51:33Z","prev":"dac1374befc8be22d15e20f2aa58f36e69318001febab79eaeff06930e3bcd87","ev":{"agents_fw":"holdout","exit":0,"sha":"d9194e13aff486de9da4dc62f8103939478636dad8706e11ee5a5695d76b7875","head":"522325253fe550961cd8774e841d3b7e50b69399"}}
+{"seq":12,"ts":"2027-01-01T20:51:48Z","prev":"eae7e6ad04117875251bcb959e8f49839cd3aee2a35209d356a58aa060bf7528","ev":{"agents_fw":"tests","exit":0,"head":"522325253fe550961cd8774e841d3b7e50b69399","clean":true}}
