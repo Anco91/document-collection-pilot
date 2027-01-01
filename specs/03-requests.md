@@ -129,3 +129,5 @@ Proof of failure: `phase.sh run-tests specs/03-requests.md -- python -m pytest -
 - Submission/version allocation and accept/reject transitions (P4), frontend, actual documents, deployment, auth changes.
 
 ## Handoffs
+
+- `docs/handoffs/20270101-2138-03-requests.md` — Advisor: ready for Executor.
