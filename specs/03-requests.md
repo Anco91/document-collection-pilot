@@ -131,3 +131,4 @@ Proof of failure: `phase.sh run-tests specs/03-requests.md -- python -m pytest -
 ## Handoffs
 
 - `docs/handoffs/20270101-2138-03-requests.md` — Advisor: ready for Executor.
+- `docs/handoffs/20270101-2142-03-requests.md` — Advisor: publication complete, Executor ready (draft PR #15).
