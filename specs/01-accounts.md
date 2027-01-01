@@ -1,13 +1,13 @@
 ---
 id: 01-accounts
-status: draft
-phase: framed
+status: ready
+phase: tests-locked
 branch: feat/01-accounts
 tier: medium
 locked_at: 8230ef77f7831fbdc9202ea3c4f2d206f424024d
 locked_tests:
   - backend/tests/test_accounts.py
-holdout_sha:
+holdout_sha: 1f8160d04e29e42bbb29fd2bda05c7b0feb0373e7f19565feb84736b51101504
 ---
 
 # 01 — Accounts, session and organization access
@@ -114,12 +114,12 @@ Staff administer synthetic organizations and memberships through native Django a
 
 ## Tests
 
-### Locked (pending actual red and lock)
+### Locked
 
 - `backend/tests/test_accounts.py` — API session/CSRF, tenant membership and pagination, DB constraints, native admin.
 
 Proof of failure: [CI 53067437217](https://github.com/Anco91/document-collection-pilot/actions/runs/53067437217) at `217bb610108c3986fb9bfa6a8732c39555425e03`: PostgreSQL backend setup and Django checks pass; pytest reports 6 expected failures (missing auth endpoints and accounts app) and 1 passing baseline test. Test-only commit: `8230ef77f7831fbdc9202ea3c4f2d206f424024d`.
-Lock and phase ledger remain pending until the Advisor verifies the tests in a real checkout and executes the framework locking and phase commands. Prepare independent holdout where required by the framework. Do not start implementation before these prerequisites are satisfied.
+Independent local replay: `phase.sh run-tests specs/01-accounts.md -- python -m pytest -q` on disposable PostgreSQL 16.2 at `c7743b56c555dfd7644ef05819c4fbf7711dc0c6` (clean tree): 6 failed for missing accounts implementation, 1 passed, exit 1. `test-lock.sh` passed; `phase.sh` advanced to `tests-locked`; committed phase ledger verifies. Two additional held-out acceptance tests were sealed outside the Executor checkout and independently confirmed red on the seed. Reviewer obtains the sealed archive separately; never expose or commit it before review.
 
 ### Proposed by the Executor
 
@@ -137,3 +137,4 @@ Lock and phase ledger remain pending until the Advisor verifies the tests in a r
 
 ## Handoffs
 
+- `docs/handoffs/20270101-1254-01-accounts.md` — Advisor: ready for Executor.
