@@ -11,7 +11,7 @@ React feature composition, generated API client, no server-authoritative rules i
 
 ## Module map
 - backend/config/ — Django settings and URL routing.
-- backend/accounts/ — identity and membership (planned).
+- backend/accounts/ — identity, organization membership, session endpoints and native admin.
 - backend/collection/ — dossiers, requests and submissions (planned).
 - backend/libs/collection_domain/ — pure rules (planned).
 - frontend/ — React SPA (planned).
@@ -21,13 +21,24 @@ React feature composition, generated API client, no server-authoritative rules i
 ## Reuse registry
 | Path | Kind | Purpose |
 |---|---|---|
-| backend/config/settings.py | configuration | local-only PostgreSQL bootstrap |
+| `backend/config/settings.py` | configuration | local-only PostgreSQL bootstrap |
+| `backend/accounts/models.py` | ORM | Organization and user membership with relational constraints |
+| `backend/accounts/migrations/0001_initial.py` | migration | Initial additive accounts schema |
+| `backend/accounts/serializers.py` | REST contracts | Login credentials and membership organization projection |
+| `backend/accounts/views.py` | REST adapters | Session lifecycle and membership-scoped pagination |
+| `backend/accounts/urls.py` | routes | Accounts API entrypoints |
+| `backend/accounts/admin.py` | admin | Native organization and membership administration |
 
 ## House style
 | Layer | Exemplar | What it shows |
 |---|---|---|
 | Configuration | backend/config/settings.py | Django native settings |
-Add one representative exemplar per new layer; follow framework conventions.
+| Models | backend/accounts/models.py | Native Django models and constraints |
+| Serializers | backend/accounts/serializers.py | Native DRF field declarations |
+| Views | backend/accounts/views.py | APIView and ListAPIView with native authentication |
+| Routes | backend/accounts/urls.py | Native Django path declarations |
+| Admin | backend/accounts/admin.py | Native ModelAdmin registration |
+| Migration | backend/accounts/migrations/0001_initial.py | Django-generated schema migration |
 
 ## Libraries
 | Need | Library |

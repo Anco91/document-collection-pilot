@@ -1,7 +1,7 @@
 ---
 id: 01-accounts
-status: ready
-phase: tests-locked
+status: in-progress
+phase: executing
 branch: feat/01-accounts
 tier: medium
 locked_at: 8230ef77f7831fbdc9202ea3c4f2d206f424024d
