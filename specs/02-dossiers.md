@@ -1,7 +1,7 @@
 ---
 id: 02-dossiers
-status: draft
-phase: draft
+status: ready
+phase: tests-locked
 branch: feat/02-dossiers
 tier: medium
 locked_at: edbdd25760a012ac91739ffb8a9dace2ae65b24a
@@ -118,7 +118,7 @@ Owners create, list, read, rename and delete empty dossiers in their organizatio
 
 - `backend/tests/test_dossiers.py` — public session API, owner CRUD and scoped reads, CSRF, tenant/role denial, validation, stable filtered pagination.
 
-Proof of failure: pending phase run.
+Proof of failure: `phase.sh run-tests specs/02-dossiers.md -- python -m pytest -q -p no:cacheprovider backend/tests specs/01-accounts/holdout` on disposable PostgreSQL 16.2 at `2568e583b2287a035d1bded29f0f049f4ed87ae3` → 6 failed (missing Dossier URLs: 404), 9 passed. The phase mirror was pending commit; no code/test changes. Sealed holdout: 2 expected failures; original digest preserved. `phase.sh advance ... tests-locked` accepted.
 
 ### Proposed by the Executor
 

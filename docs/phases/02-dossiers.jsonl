@@ -1,0 +1,4 @@
+{"seq":1,"ts":"2027-01-01T20:03:06Z","prev":"0000000000000000000000000000000000000000000000000000000000000000","ev":{"agents_fw":"phase","from":"draft","to":"framed","head":"2568e583b2287a035d1bded29f0f049f4ed87ae3"}}
+{"seq":2,"ts":"2027-01-01T20:03:20Z","prev":"3122ec0b0c1dd9206d91f7611ae57ef310d66f02e1a6977fbe9a761cc2c627d9","ev":{"agents_fw":"tests","exit":1,"head":"2568e583b2287a035d1bded29f0f049f4ed87ae3","clean":false}}
+{"seq":3,"ts":"2027-01-01T20:03:23Z","prev":"46b74932afed5d589a64a3b129030d21943e85ae8c7fe25f73ce7bd564666500","ev":{"agents_fw":"holdout","exit":1,"sha":"de3b9d2a486ebfea8d6b95ba7fc5d8e5600f7a96d00143243646812b211471b5","head":"2568e583b2287a035d1bded29f0f049f4ed87ae3"}}
+{"seq":4,"ts":"2027-01-01T20:03:23Z","prev":"8da17e4c8c4245ccc9e7aad363daafb0e1fcaa817eacc63b76114986624dd6a0","ev":{"agents_fw":"phase","from":"framed","to":"tests-locked","head":"2568e583b2287a035d1bded29f0f049f4ed87ae3"}}
