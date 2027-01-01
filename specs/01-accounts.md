@@ -117,8 +117,8 @@ Staff administer synthetic organizations and memberships through native Django a
 
 - `backend/tests/test_accounts.py` — API session/CSRF, tenant membership and pagination, DB constraints, native admin.
 
-Proof of failure: pending normal CI against the seed; do not claim a red test run until verified.
-Lock and phase ledger remain pending until the Advisor can run the actual test command with PostgreSQL.
+Proof of failure: [CI 53067437217](https://github.com/Anco91/document-collection-pilot/actions/runs/53067437217) at `217bb610108c3986fb9bfa6a8732c39555425e03`: PostgreSQL backend setup and Django checks pass; pytest reports 6 expected failures (missing auth endpoints and accounts app) and 1 passing baseline test. Test-only commit: `8230ef77f7831fbdc9202ea3c4f2d206f424024d`.
+Lock and phase ledger remain pending until the Advisor verifies the tests in a real checkout and executes the framework locking and phase commands. Prepare independent holdout where required by the framework. Do not start implementation before these prerequisites are satisfied.
 
 ### Proposed by the Executor
 
