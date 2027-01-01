@@ -12,7 +12,7 @@ React feature composition, generated API client, no server-authoritative rules i
 ## Module map
 - backend/config/ — Django settings and URL routing.
 - backend/accounts/ — identity, organization membership, session endpoints and native admin.
-- backend/collection/ — dossiers, requests and submissions (planned).
+- backend/collection/ — tenant-scoped dossiers; requests and submissions planned.
 - backend/libs/collection_domain/ — pure rules (planned).
 - frontend/ — React SPA (planned).
 
@@ -29,6 +29,14 @@ React feature composition, generated API client, no server-authoritative rules i
 | `backend/accounts/urls.py` | routes | Accounts API entrypoints |
 | `backend/accounts/admin.py` | admin | Native organization and membership administration |
 
+| `backend/accounts/permissions.py` | REST permission | Reusable organization membership scope and owner mutation |
+| `backend/collection/models.py` | ORM | Dossier with organization FK and title constraint |
+| `backend/collection/migrations/0001_initial.py` | migration | Initial additive dossier schema |
+| `backend/collection/serializers.py` | REST contracts | Title-only writes and read-only counters |
+| `backend/collection/filters.py` | filtering | Declared title contains filter |
+| `backend/collection/views.py` | REST adapters | Native scoped CRUD viewset |
+| `backend/collection/urls.py` | routes | Nested organization dossier endpoints |
+
 ## House style
 | Layer | Exemplar | What it shows |
 |---|---|---|
@@ -39,6 +47,10 @@ React feature composition, generated API client, no server-authoritative rules i
 | Routes | backend/accounts/urls.py | Native Django path declarations |
 | Admin | backend/accounts/admin.py | Native ModelAdmin registration |
 | Migration | backend/accounts/migrations/0001_initial.py | Django-generated schema migration |
+
+| Permission | backend/accounts/permissions.py | Parent membership and object-level owner checks |
+| Filtering | backend/collection/filters.py | Native django-filter declaration |
+| CRUD | backend/collection/views.py | Scoped native ModelViewSet |
 
 ## Libraries
 | Need | Library |
