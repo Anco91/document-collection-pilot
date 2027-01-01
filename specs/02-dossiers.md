@@ -120,6 +120,8 @@ Owners create, list, read, rename and delete empty dossiers in their organizatio
 
 Proof of failure: `phase.sh run-tests specs/02-dossiers.md -- python -m pytest -q -p no:cacheprovider backend/tests specs/01-accounts/holdout` on disposable PostgreSQL 16.2 at `2568e583b2287a035d1bded29f0f049f4ed87ae3` → 6 failed (missing Dossier URLs: 404), 9 passed. The phase mirror was pending commit; no code/test changes. Sealed holdout: 2 expected failures; original digest preserved. `phase.sh advance ... tests-locked` accepted.
 
+Clean remote replay at `66a11a1927ccfe9511297eef08d7e5b6b6ed6ae8`: identical command, 6 failed for missing routes, 9 passed (7.00s), event 5 clean=true. Original sealed holdout 2 expected failures (event 6), digest unchanged.
+
 ### Proposed by the Executor
 
 | Path | What it covers | Status |
@@ -135,3 +137,5 @@ Proof of failure: `phase.sh run-tests specs/02-dossiers.md -- python -m pytest -
 - Requests, submissions, nonempty dossier deletion once requests exist, derived nonzero counters, frontend, actual documents, deployment.
 
 ## Handoffs
+
+- `docs/handoffs/20270101-2104-02-dossiers.md` — Advisor: ready for Executor.
