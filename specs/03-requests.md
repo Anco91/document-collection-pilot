@@ -1,7 +1,7 @@
 ---
 id: 03-requests
 status: draft
-phase: draft
+phase: framed
 branch: feat/03-requests
 tier: medium
 locked_at:
