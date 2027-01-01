@@ -25,6 +25,14 @@ O5: pass — Frame and architecture checks and code/style inspection pass; no de
 - Full `gate.sh`, `test-lock.sh`, `arch-check.sh`, `phase.sh check-diff`, locked blob equality, original six trees, protected-file diff and ledger verification passed. Ledger after new events: 18, head `e45680457c906cc8d424f0dcbed42080641ea645e1f22fbcd0a80915f6aeb31b`.
 - Holdout remains private because integration verdict is changes. No tests, code, framework, approved design, CI or security settings modified.
 
-Verdict: changes
+Historical verdict (superseded): changes
 
 All product obligations pass. Integration blocked only by the mandatory published-holdout CI proof; do not merge or advance to done until the protected CI issue is resolved and fresh final-candidate checks succeed.
+
+## Authorized recovery — 2027-01-01
+
+The operator explicitly authorized only the CI collection change and review publication. Separate fast-track PR #13 changed only `.github/workflows/ci.yml`, passed CI run 53189113176, and merged to main as `574e1614996b72a8e503799675e3fb6bfc3cdc51`. The Accounts Frame and original execution base remain unchanged; CI for PR #12 will test the integration tree with the updated workflow.
+
+Re-reviewed exact HEAD `f26d1900b53f7595e701242b9febf4ac06c21533`: Django check clean, migration drift none, 7 tests passed (6.36s), holdout 2 passed (1.94s), same PostgreSQL 16.2, same sealed digest, green ledger events 19–20. Full gate, lock and Frame checks remain green. All product obligations pass; publish the sealed holdout now. The previous changes verdict is superseded by the approval below; integration still requires successful CI execution of the actual published holdout and final exact-HEAD verification.
+
+Verdict: approve
