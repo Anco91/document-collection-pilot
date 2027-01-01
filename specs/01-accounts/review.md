@@ -36,3 +36,9 @@ The operator explicitly authorized only the CI collection change and review publ
 Re-reviewed exact HEAD `f26d1900b53f7595e701242b9febf4ac06c21533`: Django check clean, migration drift none, 7 tests passed (6.36s), holdout 2 passed (1.94s), same PostgreSQL 16.2, same sealed digest, green ledger events 19–20. Full gate, lock and Frame checks remain green. All product obligations pass; publish the sealed holdout now. The previous changes verdict is superseded by the approval below; integration still requires successful CI execution of the actual published holdout and final exact-HEAD verification.
 
 Verdict: approve
+
+## Final integration evidence
+
+- Exact published candidate `10ed0297dc7caedeb1d2d67e555d8881920b0028`: fresh Django/migration checks pass, 7 tests passed (7.67s), sealed holdout 2 passed (2.59s), PostgreSQL 16.2. Ledger events 21–22, sealed digest unchanged. Published file byte-identical to sealed original.
+- GitHub CI [53189330841](https://github.com/Anco91/document-collection-pilot/actions/runs/53189330841) green; logs confirm integration of candidate with main `574e1614996b72a8e503799675e3fb6bfc3cdc51`, 7 visible tests and 2 actual published holdout tests passed. TEST-9 resolved.
+- `phase.sh advance specs/01-accounts.md done` accepted at the exact published candidate (event 23). Final housekeeping commit changes only phase ledger, review/handoff and status metadata. Merge only after fresh CI succeeds on that commit.

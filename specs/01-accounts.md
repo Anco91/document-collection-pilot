@@ -1,7 +1,7 @@
 ---
 id: 01-accounts
-status: review
-phase: review
+status: done
+phase: done
 branch: fix/01-accounts
 tier: medium
 locked_at: 8230ef77f7831fbdc9202ea3c4f2d206f424024d
@@ -146,3 +146,5 @@ Independent local replay: `phase.sh run-tests specs/01-accounts.md -- python -m 
 - `docs/handoffs/20270101-1527-01-accounts.md` — Advisor: historical trailer gate recovered; final review pending.
 
 - `docs/handoffs/20270101-2034-01-accounts.md` — Reviewer: product checks green; TEST-9 CI proof gap blocks integration.
+
+- `docs/handoffs/20270101-2040-01-accounts.md` — Reviewer: all gates green, phase done; final integration check.
