@@ -1,7 +1,7 @@
 ---
 id: 03-requests
-status: draft
-phase: framed
+status: ready
+phase: tests-locked
 branch: feat/03-requests
 tier: medium
 locked_at: ac9b88eac75eb1272f271fdad1b86492101805e0
@@ -112,7 +112,7 @@ Owners create, rename and delete pending document requests; authorized members r
 
 - `backend/tests/test_requests.py` — public session API, pending CRUD, tenant/role/CSRF, payload protection, pending policy, derived status counters, nonempty delete and filtering.
 
-Proof of failure: pending.
+Proof of failure: `phase.sh run-tests specs/03-requests.md -- python -m pytest -q -p no:cacheprovider backend/tests specs/01-accounts/holdout specs/02-dossiers/holdout` on fresh disposable PostgreSQL 16.2 at `18c1bb3b3f3f897fdb649dfad7c72262bb82bbc8` → 7 failed (six missing request routes, one missing pure domain module), 17 passed (all prior visible and published holdout cases), 12.22s, clean=true. Separate fresh PostgreSQL holdout via `holdout.sh run` with explicit `-c pytest.ini`: 2 expected failures (missing request routes), digest unchanged. Phase machine accepted tests-locked.
 
 ### Proposed by the Executor
 
