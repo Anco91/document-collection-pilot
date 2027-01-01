@@ -2,7 +2,7 @@
 id: 01-accounts
 status: review
 phase: review
-branch: feat/01-accounts
+branch: fix/01-accounts
 tier: medium
 locked_at: 8230ef77f7831fbdc9202ea3c4f2d206f424024d
 locked_tests:
@@ -142,3 +142,5 @@ Independent local replay: `phase.sh run-tests specs/01-accounts.md -- python -m 
 - `docs/handoffs/20270101-1316-01-accounts.md` — Executor: candidate green; independent review and full gate blocker outstanding.
 
 - `docs/handoffs/20270101-1453-01-accounts.md` — Reviewer: product obligations pass; integration gate blocked.
+
+- `docs/handoffs/20270101-1527-01-accounts.md` — Advisor: historical trailer gate recovered; final review pending.
